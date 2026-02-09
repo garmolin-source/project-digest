@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Project Digest</title>
+  <style>
+    :root {
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --green-bg: #f0faf4;
+      --orange: #e76f51;
+      --orange-bg: #fef4f0;
+      --text: #1a1a2e;
+      --text-muted: #5a5a7a;
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --border: #e8e8e0;
+      --accent: #d4a373;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      margin-bottom: 0.25rem;
+    }
+
+    header .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Section headers */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--green-light);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-green {
+      border-left: 4px solid var(--green-light);
+    }
+
+    .card-orange {
+      border-left: 4px solid var(--orange);
+    }
+
+    /* Weekly section */
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--green-light);
+    }
+
+    .week-badge {
+      background: var(--green);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .week-date {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Lists */
+    ul, ol {
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    li strong {
+      color: var(--green);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      background: white;
+    }
+
+    /* Blockquote */
+    blockquote {
+      background: var(--green-bg);
+      border-left: 3px solid var(--green-light);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.75rem 0;
+      font-style: italic;
+      color: var(--green);
+      font-size: 0.95rem;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 2.5rem 0;
+    }
+
+    .divider-thick {
+      height: 2px;
+      background: linear-gradient(to right, var(--green-light), var(--accent));
+      margin: 3rem 0;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Principles grid */
+    .principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .principle {
+      background: var(--green-bg);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+
+    .principle-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+
+    .principle-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Gaps */
+    .gaps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .gap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .gap-num {
+      background: var(--orange);
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* GTM phases */
+    .phase {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .phase-tag {
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 0.15rem;
+    }
+
+    .phase-text {
+      font-size: 0.92rem;
+    }
+
+    /* Paragraph */
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .muted { color: var(--text-muted); }
+    .small { font-size: 0.82rem; }
+    .bold { font-weight: 600; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      body { padding: 1rem 0.75rem; }
+      .principles { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Weekly Project Digest</h1>
+      <p class="subtitle">A living summary of where the project stands. Updated weekly.</p>
+    </header>
+
+    <!-- ==================== THIS WEEK ==================== -->
+
+    <div class="week-header">
+      <span class="week-badge">This Week</span>
+      <span class="week-date">Feb 9, 2026</span>
+    </div>
+
+    <div class="card card-green">
+      <h3>Progress</h3>
+      <ul>
+        <li>Defined the full project foundation: problem, mission, vision, strategy, competitive landscape, MVP plan, and design principles</li>
+        <li>Designed the visual language and prototype screens for the app (plate builder, food explorer, daily tracker)</li>
+        <li>Decided on a paper-first testing approach — paper plate test before any code</li>
+      </ul>
+    </div>
+
+    <div class="card card-green">
+      <h3>Key decisions</h3>
+      <ul>
+        <li><strong>Feelings play, not feature factory</strong> — we compete on delight, not features</li>
+        <li><strong>Paper before pixels</strong> — testing the 3-section plate concept at real meals before building software</li>
+        <li><strong>Lovable prototype in parallel</strong> — testing digital feel alongside the paper test</li>
+        <li><strong>Phase 1 goal set:</strong> 3 healthy meals/week with awareness, within 1 month</li>
+      </ul>
+    </div>
+
+    <div class="card card-orange">
+      <h3>Next steps</h3>
+      <ul class="checklist">
+        <li>Run the paper plate test with both families (3–4 meals over one week)</li>
+        <li>Build Lovable prototype to test digital experience feel</li>
+        <li>Capture learnings: what worked, what didn't, age differences (3 vs 4.5 vs 7)</li>
+      </ul>
+    </div>
+
+    <hr class="divider-thick">
+
+    <!-- ==================== PROJECT SNAPSHOT ==================== -->
+
+    <p class="section-label">Project snapshot</p>
+    <h2>What you need to know</h2>
+    <p class="muted small" style="margin-bottom: 1.5rem;">If you're reading this for the first time, start here.</p>
+
+    <!-- Problem -->
+    <div class="card">
+      <h3>The problem</h3>
+      <p>Busy working parents who genuinely care about their kids' health keep deprioritizing food because it's too hard. Three frictions:</p>
+      <ol>
+        <li><strong>Convincing kids</strong> — getting them to eat healthy is a daily battle</li>
+        <li><strong>Time/effort</strong> — figuring out what to make takes too much energy</li>
+        <li><strong>Loss of control</strong> — kids eat at school where parents can only influence, not control</li>
+      </ol>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="card card-green">
+      <h3>Mission</h3>
+      <blockquote>We exist because we believe it should be much easier to prioritize our kids' health and eating habits.</blockquote>
+      <h3 style="margin-top: 1rem;">Vision</h3>
+      <blockquote>Parents and kids are naturally aware of what enters their bodies. They feel when something's off. They see their bodies as temples — not out of guilt, but out of care.</blockquote>
+      <p class="small muted" style="margin-top: 0.5rem; margin-bottom: 0;">Awareness and agency, not perfection. No judgment. Small changes count.</p>
+    </div>
+
+    <!-- What we're building -->
+    <div class="card">
+      <h3>What we're building</h3>
+      <ol>
+        <li><strong>A tool</strong> for personalized, realistic habit change</li>
+        <li><strong>Educational content</strong> that reconnects kids to food — where it comes from, what it does, how it grows</li>
+        <li><strong>A community</strong> of experts supporting parents</li>
+      </ol>
+    </div>
+
+    <!-- Strategy -->
+    <div class="card card-green">
+      <h3>Strategic positioning</h3>
+      <p class="bold">This is a feelings play, not a feature factory.</p>
+      <ul>
+        <li>We compete on feeling, not features</li>
+        <li>Think Bluey vs. Gabby's Dollhouse: same category, completely different impact</li>
+        <li>Value extends beyond screen time into real-life behavior change</li>
+      </ul>
+    </div>
+
+    <!-- Why us -->
+    <div class="card">
+      <h3>Why us</h3>
+      <table>
+        <thead>
+          <tr><th></th><th>Or</th><th>Itay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold">Role</td><td>Group Lead PM</td><td>CS/Sales Lead</td></tr>
+          <tr><td class="bold">Experience</td><td>10+ years SaaS</td><td>10+ years SaaS</td></tr>
+          <tr><td class="bold">Kids</td><td>4.5 and 7</td><td>almost 3</td></tr>
+          <tr><td class="bold">Superpower</td><td>Product sense</td><td>Distribution sense</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top: 0.75rem; margin-bottom: 0;">We feel this pain daily. We've developed specific taste in kids' content. We'll ship fewer features to get the feeling right.</p>
+    </div>
+
+    <!-- Market gaps -->
+    <div class="card card-orange">
+      <h3>Market gaps</h3>
+      <div class="gaps">
+        <div class="gap"><span class="gap-num">1</span><span>No one combines education + habit tracking + real-world behavior change</span></div>
+        <div class="gap"><span class="gap-num">2</span><span>Parent-child connection is weak in existing apps</span></div>
+        <div class="gap"><span class="gap-num">3</span><span>No simple tracking system kids can use daily</span></div>
+        <div class="gap"><span class="gap-num">4</span><span>No Bluey-level delight — everything feels clinical</span></div>
+        <div class="gap"><span class="gap-num">5</span><span>Apps teach but don't help kids apply knowledge at real meals</span></div>
+      </div>
+    </div>
+
+    <!-- Design principles -->
+    <div class="card">
+      <h3>Design principles</h3>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-name">Bluey</div>
+          <div class="principle-desc">Content that matches how kids' minds work</div>
+        </div>
+        <div class="principle">
+          <div class="principle-name">Our Universe</div>
+          <div class="principle-desc">Real, beautiful imagery that creates wonder</div>
+        </div>
+        <div class="principle">
+          <div class="principle-name">Diet Angel</div>
+          <div class="principle-desc">Simple tracking, visible progress, no pressure</div>
+        </div>
+        <div class="principle">
+          <div class="principle-name">Together</div>
+          <div class="principle-desc">Parents and kids engage together</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Target -->
+    <div class="card">
+      <h3>Target segment</h3>
+      <p><strong>Parents:</strong> Busy working parents, Israel / Tel Aviv initially</p>
+      <p style="margin-bottom: 0;"><strong>Kids:</strong> Ages 3–7 (3–4.5 parent-led, 5–7 direct engagement)</p>
+    </div>
+
+    <!-- Phase 1 goal -->
+    <div class="card card-green">
+      <h3>Phase 1 goal</h3>
+      <blockquote>My kids eat 3 healthy meals per week, while being aware of what they're eating — within 1 month.</blockquote>
+      <p class="small muted" style="margin-bottom: 0;">Personal first. If it works for us, it might work for others.</p>
+    </div>
+
+    <!-- Testing roadmap -->
+    <div class="card">
+      <h3>Testing roadmap</h3>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>What</th><th>Success metric</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">Paper plate</td>
+            <td>3-section plate at real meals, no code</td>
+            <td>Kids tell us how to arrange food by end of week</td>
+          </tr>
+          <tr>
+            <td class="bold">Lovable prototype</td>
+            <td>Digital experience feel test</td>
+            <td>Intuitive and magnetic — kids want to come back</td>
+          </tr>
+          <tr>
+            <td class="bold">Prototype v1</td>
+            <td>Interactive plate + food library + "where does it come from?"</td>
+            <td>10 of 20 families report kids referencing 3 food types unprompted</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- GTM -->
+    <div class="card">
+      <h3>GTM: First 50 users</h3>
+      <div class="phase">
+        <span class="phase-tag">Phase 0</span>
+        <span class="phase-text">Our families (2 families, 4 kids) — daily feedback loop</span>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">Phase 1a</span>
+        <span class="phase-text">School parents — "parents health challenge"</span>
+      </div>
+      <div class="phase">
+        <span class="phase-tag">Phase 1b</span>
+        <span class="phase-text">Tel Aviv Moms FB group (36K members)</span>
+      </div>
+      <p class="small muted" style="margin-top: 0.5rem; margin-bottom: 0;">Don't launch — invite. Feedback > growth. Word of mouth is the real metric.</p>
+    </div>
+
+    <footer>
+      <p>Or & Itay — February 2026</p>
+    </footer>
+
+  </div>
+</body>
+</html>
